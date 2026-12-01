@@ -23,8 +23,9 @@ public final class CompatBlockPolicy {
     private static final int SPORE_SPAWNER = 1 << 5;
     private static final int ABOMINATIONS_INFECTION = 1 << 6;
     private static final int PRION_TERRITORY = 1 << 7;
+    private static final int SUPERB_CONTAINER = 1 << 8;
     private static final int EXEMPT_MASK = CAERULA_POLLUTION | EYES_REPLACEMENT | PHAYRIOSIS
-            | SPORE_FUNGAL | ABOMINATIONS_INFECTION;
+            | SPORE_FUNGAL | ABOMINATIONS_INFECTION | SUPERB_CONTAINER;
     private static volatile Reference2IntOpenHashMap<Block> policies;
 
     private CompatBlockPolicy() {
@@ -44,6 +45,8 @@ public final class CompatBlockPolicy {
             if (SporeCompat.isOvergrownSpawner(state)) mask |= SPORE_SPAWNER;
             if (AbominationsInfectionCompat.isInfectionBlock(state)) mask |= ABOMINATIONS_INFECTION;
             if (PrionCompat.isTerritoryBlock(state)) mask |= PRION_TERRITORY;
+            // Unpacking spawns the vehicle before removing the container. Never restore it.
+            if (isSuperbContainer(ForgeRegistries.BLOCKS.getKey(block))) mask |= SUPERB_CONTAINER;
             if (mask != 0) compiled.put(block, mask);
         }
         policies = compiled;
@@ -77,6 +80,10 @@ public final class CompatBlockPolicy {
     public static boolean protectionExempt(LevelAccessor level, BlockPos pos, BlockState oldState, BlockState newState) {
         return (policy(oldState.getBlock()) & EXEMPT_MASK) != 0
                 || PrionCompat.isEggLifecycleRemoval(oldState, newState);
+    }
+
+    static boolean isSuperbContainer(net.minecraft.resources.ResourceLocation id) {
+        return id != null && "superbwarfare".equals(id.getNamespace()) && "container".equals(id.getPath());
     }
 
     /**

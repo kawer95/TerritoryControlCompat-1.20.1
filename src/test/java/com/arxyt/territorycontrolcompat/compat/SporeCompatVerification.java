@@ -18,6 +18,13 @@ public final class SporeCompatVerification {
     }
 
     public static void main(String[] args) {
+        require(CompatBlockPolicy.isSuperbContainer(ResourceLocation.fromNamespaceAndPath("superbwarfare", "container")),
+                "vehicle container consumption must bypass restoration");
+        require(!CompatBlockPolicy.isSuperbContainer(ResourceLocation.fromNamespaceAndPath("minecraft", "container")),
+                "container exemption must be namespace-specific");
+        require(!CompatBlockPolicy.isSuperbContainer(ResourceLocation.fromNamespaceAndPath("superbwarfare", "vehicle_deployer")),
+                "reusable vehicle deployer must retain protection");
+        require(!CompatBlockPolicy.isSuperbContainer(null), "unregistered blocks must not be exempt");
         require(SporeCompat.isFungalInfectionBlockId(ResourceLocation.fromNamespaceAndPath("spore", "infested_stone")),
                 "infested stone must be restricted and cleaned");
         require(SporeCompat.isFungalInfectionBlockId(ResourceLocation.fromNamespaceAndPath("spore", "growths_big")),
