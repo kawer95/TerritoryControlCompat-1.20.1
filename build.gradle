@@ -29,9 +29,9 @@ dependencies {
     // The natural-refresh bridge invokes the public Rat Nations entity configuration methods.
     // These jars support compilation and the dependency-free verification process; they are not
     // bundled into the compat artifact because Forge loads the actual mods at runtime.
-    def geckolibDevJar = files('../../versions/国潮红师2/mods/[Marbled的军械库前置]geckolib-forge-1.20.1-4.8.4.jar')
-    def taczDevJar = files('../../versions/国潮红师2/mods/[TACZ枪械]tacz-1.20.1-1.1.8-hotfix.jar')
-    def sporeDevJar = files('../../versions/国潮红师2/mods/[真菌感染：孢子]spore_1.20.1_2.2.0j.jar')
+    def geckolibDevJar = files('../../../versions/国潮红师2/mods/[Marbled的军械库前置]geckolib-forge-1.20.1-4.8.4.jar')
+    def taczDevJar = files('../../../versions/国潮红师2/mods/[TACZ枪械]tacz-1.20.1-1.1.8-hotfix.jar')
+    def sporeDevJar = files('../../../versions/国潮红师2/mods/[真菌感染：孢子]spore_1.20.1_2.2.0j.jar')
     compileOnly geckolibDevJar
     compileOnly taczDevJar
     // Spore is distributed as a reobfuscated local mod JAR. Its public entity APIs are used
